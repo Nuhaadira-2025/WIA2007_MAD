@@ -8,6 +8,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 
@@ -18,7 +19,7 @@ public class ProfileActivity extends AppCompatActivity {
     private TextView tvEmail, tvUserType;
     private EditText etFullName, etAffiliation;
     private SwitchMaterial switchDarkMode;
-    private Button btnSaveProfile, btnLogout;
+    private Button btnSaveProfile, btnLogout, btnBackToHome, btnProfileAbout;
     private AuthSessionManager sessionManager;
 
     @Override
@@ -40,6 +41,8 @@ public class ProfileActivity extends AppCompatActivity {
         switchDarkMode = findViewById(R.id.switchDarkMode);
         btnSaveProfile = findViewById(R.id.btnSaveProfile);
         btnLogout = findViewById(R.id.btnLogout);
+        btnBackToHome = findViewById(R.id.btnBackToHome);
+        btnProfileAbout = findViewById(R.id.btnProfileAbout);
 
         loadUserProfile();
 
@@ -79,6 +82,29 @@ public class ProfileActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         });
+
+        if (btnBackToHome != null) {
+            btnBackToHome.setOnClickListener(v -> {
+                Intent intent = new Intent(ProfileActivity.this, MainPageActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
+                finish();
+            });
+        }
+
+        if (btnProfileAbout != null) {
+            btnProfileAbout.setOnClickListener(v -> showAboutDialog());
+        }
+    }
+
+    private void showAboutDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("About Alertify")
+                .setMessage("Alertify is a campus safety and climate awareness app for Universiti Malaya. "
+                        + "It displays live MET Malaysia early warnings, hazard reporting, climate education, "
+                        + "AI assistance, and quick access to emergency contacts.")
+                .setPositiveButton("OK", null)
+                .show();
     }
 
     private void loadUserProfile() {
