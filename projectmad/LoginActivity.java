@@ -28,9 +28,9 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        // Redirect straight to profile if already signed in
+        // Redirect straight to MainPageActivity if already signed in
         if (sessionManager.isLoggedIn()) {
-            openProfile();
+            openMainPage();
             finish();
             return;
         }
@@ -72,16 +72,15 @@ public class LoginActivity extends AppCompatActivity {
 
         if (sessionManager.authenticate(email, password)) {
             Toast.makeText(this, "Welcome back!", Toast.LENGTH_SHORT).show();
-            openProfile();
+            openMainPage();
             finish();
         } else {
             Toast.makeText(this, "Invalid UM email or password. Register if you don't have an account.", Toast.LENGTH_LONG).show();
         }
     }
 
-    private void openProfile() {
-        // Replace ProfileActivity.class with your main dashboard activity once integrated
-        Intent intent = new Intent(LoginActivity.this, ProfileActivity.class);
+    private void openMainPage() {
+        Intent intent = new Intent(LoginActivity.this, MainPageActivity.class);
         startActivity(intent);
     }
 }
